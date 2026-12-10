@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#110d20"><meta name="description" content="Una foto misteriosa, cinco intentos y un reto nuevo cada día."><title>¿Qué es eso? · Reto diario</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=3"></head>
+<body><main class="shell" id="shell">
+<header class="top">
+<div class="brand"><svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffdd4d"/><circle cx="14" cy="14" r="6" fill="none" stroke="#181022" stroke-width="2.5"/><path d="m18.7 18.7 5 5" stroke="#181022" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="1.7" fill="#181022"/></svg><span>RETO DE <b>ZOOM</b></span></div>
+<button class="outline" type="button" id="help"><span aria-hidden="true">?</span> Cómo se juega</button>
+</header>
+<section class="hero"><div><p class="eyebrow"><span id="edition">RETO DIARIO</span><span id="date"></span></p><h1>¿Qué es <em>eso?</em></h1><p class="intro">Adivina el objeto antes de que se te acaben los intentos.</p></div><div class="decal" aria-hidden="true"><span>RETO</span><strong>×5</strong><span>INTENTOS</span></div></section>
+<div class="modebar">
+<div class="modes" role="group" aria-label="Dificultad del reto"><button id="modeNormal" type="button" aria-pressed="true">Normal</button><button id="modeHard" type="button" aria-pressed="false">Difícil</button></div>
+<p class="mode-note" id="modeNote">Objetos cotidianos, zoom normal.</p>
+</div>
+<section class="game" aria-label="Reto del día">
+<div class="viewer">
+<div class="viewer-head"><span class="lens-icon" aria-hidden="true">◉</span> <b>FOTO MISTERIOSA</b><span id="zoom">ZOOM</span></div>
+<div class="photo" id="photo"><img id="image" alt="Foto del reto con zoom" decoding="async" draggable="false"><div class="fx" aria-hidden="true"></div><div class="reticle" aria-hidden="true"></div><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+<div class="viewer-foot"><b>NIVEL DE ZOOM</b><ol id="zoomLevels" class="meter" aria-label="Nivel de zoom"><li id="meter1" aria-hidden="true"></li><li id="meter2" aria-hidden="true"></li><li id="meter3" aria-hidden="true"></li><li id="meter4" aria-hidden="true"></li><li id="meter5" aria-hidden="true"></li></ol></div>
+</div>
+<div class="side"><div class="play" id="play">
+<div class="attempt-head"><p class="over">INTENTOS</p><p id="remaining">5 / 5</p></div><ol class="steps" id="steps" aria-label="Intentos"></ol>
+<div class="prompt"><p class="over" id="stateLabel">TU RESPUESTA</p><h2 id="heading">¿Qué ves?</h2>
+<form id="guess"><label for="answer" class="sr">Tu respuesta</label><input id="answer" name="respuesta" type="text" placeholder="Escribe el nombre del objeto" autocomplete="off" maxlength="70" required><button class="primary" type="submit">Probar</button></form>
+<p id="status" role="status" class="status"></p><ol id="guesses" class="guesses" aria-label="Respuestas anteriores"></ol>
+<div id="result" hidden><button type="button" class="primary" id="share">Compartir resultado</button><p class="share-note">Sin revelar la respuesta.</p><textarea id="copy" aria-label="Resultado para copiar" readonly hidden></textarea></div></div>
+</div><div class="next"><span class="time-icon" aria-hidden="true">◷</span><div><span>PRÓXIMO RETO EN</span><time id="clock">--:--:--</time></div><span class="midnight">00:00<br>Hora peninsular</span></div></div>
+</section>
+<footer><span>Un reto al día por dificultad · 5 intentos</span><button id="about" type="button">Sobre las imágenes</button></footer>
+</main><dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog"><button class="outline close">Cerrar</button></form><h2 id="dialogTitle"></h2><p id="dialogText"></p></dialog>
+<script src="puzzles.js"></script><script src="hard.js?v=3"></script><script src="game.js?v=4"></script></body></html>
