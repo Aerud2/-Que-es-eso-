@@ -6,8 +6,8 @@ const isoFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'
 const longFmt=new Intl.DateTimeFormat('es-ES',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
 const params=new URLSearchParams(location.search);
 const modes={
-  normal:{label:'Normal',puzzles:PUZZLES,zoom:[3.4,2.65,2.03,1.52,1.15],note:'Objetos cotidianos, zoom normal.'},
-  dificil:{label:'Difícil',puzzles:HARD_PUZZLES,zoom:[4.7,3.65,2.8,2.03,1.42],note:'Objetos menos comunes y más zoom.'}
+  normal:{label:'Normal',puzzles:PUZZLES,zoom:[3.4,1.95,1.45,1.22,1.08],note:'Objetos cotidianos, zoom normal.'},
+  dificil:{label:'Difícil',puzzles:HARD_PUZZLES,zoom:[4.7,2.85,1.99,1.48,1.15],note:'Objetos menos comunes y más zoom.'}
 };
 let mode=params.get('modo')==='dificil'?'dificil':'normal';
 let day='', puzzle, number, next, state, transient='';
@@ -33,6 +33,7 @@ function render(){
   ui.photo.style.setProperty('--magnify',done?1:magnitudes[count]);
   const focus=puzzle.focus??[50,50];
   ui.photo.style.setProperty('--focus',done?'50% 50%':focus.map(v=>(v+(50-v)*count*.18)+'%').join(' '));
+  if(typeof photoView!=='undefined')photoView.show(puzzle.image,done?[50,50]:focus.map(v=>v+(50-v)*count*.10),done?1:magnitudes[count],done);
   ui.image.alt=done?'Foto completa: '+puzzle.answer:'Foto del reto con zoom';
   ui.zoom.textContent=done?'FOTO COMPLETA':'ZOOM ×'+String(magnitudes[count]).replace('.',',');
   ui.steps.replaceChildren();
@@ -52,7 +53,7 @@ ui.guess.addEventListener('submit',e=>{e.preventDefault();const before=day;tick(
 function shareText(){const row=Array.from({length:5},(_,i)=>i>=state.guesses.length?'⬜':isMatch(state.guesses[i])?'🟩':'🟧').join('');return '¿Qué es eso? #'+(number+1)+' · '+modes[mode].label+' · '+(state.guesses.some(isMatch)?state.guesses.length:'X')+'/5\n'+row+'\n'+location.origin+location.pathname+(mode==='dificil'?'?modo=dificil':'');}
 ui.share.addEventListener('click',async()=>{if(!finished())return;const text=shareText();try{if(navigator.share){await navigator.share({text});return;}}catch(e){if(e.name==='AbortError')return;}try{await navigator.clipboard.writeText(text);transient='Resultado copiado. ¡Pásaselo a alguien!';render();}catch{ui.copy.hidden=false;ui.copy.value=text;ui.copy.focus();ui.copy.select();}});
 function dialog(title,text){ui.dialogTitle.textContent=title;ui.dialogText.textContent=text;ui.dialog.showModal();}
-ui.help.addEventListener('click',()=>dialog('Cómo se juega','Adivina qué hay en la imagen escribiendo el nombre del objeto. Tienes cinco intentos. Con cada fallo, la foto se aleja un poco. Cuando termines puedes compartir tu resultado sin revelar la solución. Cada dificultad tiene su propia imagen y sus propios intentos. Ambos retos cambian a las 00:00, hora peninsular española.'));
+ui.help.addEventListener('click',()=>dialog('Cómo se juega','Adivina qué hay en la imagen escribiendo el nombre del objeto. Tienes cinco intentos. Con cada fallo, la foto se aleja para que veas más del objeto. Cuando termines puedes compartir tu resultado sin revelar la solución. Cada dificultad tiene su propia imagen y sus propios intentos. Ambos retos cambian a las 00:00, hora peninsular española.'));
 ui.about.addEventListener('click',()=>dialog('Sobre las imágenes','Las imágenes del juego se han generado para estos retos. Los intentos se guardan en este navegador; no necesitas crear una cuenta para jugar.'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 window.addEventListener('storage',e=>{if(e.key===storageKey()){state=read();transient='';render();}});

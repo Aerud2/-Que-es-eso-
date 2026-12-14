@@ -37,3 +37,13 @@ dialog{border:1px solid #b68bdf;border-radius:1rem;background:var(--panel);color
 @media(max-width:375px){.shell{padding-inline:.75rem}.decal{display:none}.top{gap:.35rem}.brand{gap:.35rem;letter-spacing:0}.outline{padding:.48rem .6rem}.viewer-head,.viewer-foot{letter-spacing:0}.viewer-foot{gap:.3rem}#guess{grid-template-columns:minmax(0,1fr) auto}.primary{padding-inline:.65rem}}
 @media(prefers-reduced-motion:reduce){.photo img,.steps .hit{transition:none;animation:none}}
 .modebar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:0 0 .95rem}.modes{display:flex;gap:.28rem;background:#1a132b;border:1px solid #8e6ab8;border-radius:.72rem;padding:.24rem}.modes button{min-width:6.25rem;border:1px solid transparent;border-radius:.47rem;padding:.48rem .7rem;background:transparent;color:var(--ink);font-weight:780}.modes button:hover:not([aria-pressed=true]){background:#3a2457}.modes button[aria-pressed=true]{background:var(--accent);color:#21132b;box-shadow:0 2px 0 #0906119c}#modeHard[aria-pressed=true]{background:var(--pink)}.mode-note{margin:0;color:var(--dim);font-size:.875rem}.shell[data-mode=dificil] .viewer-head #zoom{background:var(--pink)}.shell[data-mode=dificil] .meter li.on{background:var(--pink);border-color:var(--pink)}@media(max-width:500px){.modebar{gap:.45rem}.modes{width:100%}.modes button{flex:1;min-width:0}.mode-note{margin-left:.15rem}}
+
+/* Backdrop toning and focal-point-aware photo rendering. The source image
+   remains the accessible fallback, and the canvas adds no network requests. */
+.photo .puzzle-canvas{display:none;position:absolute;inset:0 auto auto 0;transform-origin:0 0;transition:transform .55s cubic-bezier(.22,.75,.22,1);pointer-events:none}
+.photo[data-photo-ready] .puzzle-canvas{display:block}
+.photo[data-photo-ready] img{opacity:0}
+.photo[data-photo-ready]{background:#99989b}
+@media (prefers-reduced-motion:reduce){.photo .puzzle-canvas{transition:none}}
+
+.photo[data-photo-ready] .fx{background:radial-gradient(ellipse,transparent 58%,#09051935);opacity:.45}
