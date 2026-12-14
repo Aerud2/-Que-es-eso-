@@ -6,8 +6,8 @@ const isoFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'
 const longFmt=new Intl.DateTimeFormat('es-ES',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
 const params=new URLSearchParams(location.search);
 const modes={
-  normal:{label:'Normal',puzzles:PUZZLES,zoom:[4.3,3.15,2.35,1.68,1.2],note:'Objetos cotidianos, zoom normal.'},
-  dificil:{label:'Difícil',puzzles:HARD_PUZZLES,zoom:[6,4.4,3.3,2.38,1.54],note:'Objetos menos comunes y más zoom.'}
+  normal:{label:'Normal',puzzles:PUZZLES,zoom:[3.4,2.65,2.03,1.52,1.15],note:'Objetos cotidianos, zoom normal.'},
+  dificil:{label:'Difícil',puzzles:HARD_PUZZLES,zoom:[4.7,3.65,2.8,2.03,1.42],note:'Objetos menos comunes y más zoom.'}
 };
 let mode=params.get('modo')==='dificil'?'dificil':'normal';
 let day='', puzzle, number, next, state, transient='';
