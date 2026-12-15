@@ -1,6 +1,6 @@
 'use strict';
 const by=id=>document.getElementById(id);
-const ui=Object.fromEntries(['edition','date','photo','image','zoom','heading','steps','guess','answer','status','guesses','result','share','copy','clock','dialog','dialogTitle','dialogText','help','about'].map(x=>[x,by(x)]));
+const ui=Object.fromEntries(['edition','date','photo','image','zoom','heading','steps','guess','answer','status','guesses','result','share','copy','clock','dialog','dialogTitle','dialogText','help','about','hintBox','askHint','hintText'].map(x=>[x,by(x)]));
 const tz='Europe/Madrid', MS=86400000, start=Date.UTC(2026,11,10)/MS, maximum=5;
 const isoFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'});
 const longFmt=new Intl.DateTimeFormat('es-ES',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
@@ -18,7 +18,7 @@ function isMatch(s){return puzzle.names.some(x=>normalize(x)===normalize(s));}
 function finished(){return state.guesses.some(isMatch)||state.guesses.length===maximum;}
 function storageKey(){return 'queseso-v1:'+(mode==='dificil'?'dificil:':'')+day;}
 function save(){try{localStorage.setItem(storageKey(),JSON.stringify(state));}catch{}}
-function read(){try{let x=JSON.parse(localStorage.getItem(storageKey()));if(Array.isArray(x?.guesses)){let list=x.guesses.filter(s=>typeof s==='string'&&s.length<=70).slice(0,maximum);const match=list.findIndex(isMatch);return {guesses:match<0?list:list.slice(0,match+1)};}}catch{}return {guesses:[]};}
+function read(){try{let x=JSON.parse(localStorage.getItem(storageKey()));if(Array.isArray(x?.guesses)){let list=x.guesses.filter(s=>typeof s==='string'&&s.length<=70).slice(0,maximum);const match=list.findIndex(isMatch);return {guesses:match<0?list:list.slice(0,match+1),hintShown:x.hintShown===true&&list.length>=2};}}catch{}return {guesses:[]};}
 function refreshDay(now,key){day=key;number=Math.max(0,Math.round(Date.parse(key+'T00:00:00Z')/MS-start));const catalog=modes[mode].puzzles;puzzle=catalog[number%catalog.length];next=midnight(now,key);state=read();transient='';ui.copy.hidden=true;ui.answer.value='';ui.image.src=puzzle.image;ui.edition.textContent='RETO #'+String(number+1).padStart(2,'0');ui.date.textContent=longFmt.format(now);render();}
 function render(){
   const done=finished(), wins=state.guesses.some(isMatch), count=state.guesses.length, magnitudes=modes[mode].zoom;
@@ -44,16 +44,28 @@ function render(){
     ui.steps.append(li);
   }
   ui.guess.hidden=done;ui.result.hidden=!done;
+  const hintAvailable=!done&&count>=2&&Boolean(puzzle.hint);
+  const hinted=hintAvailable&&state.hintShown===true;
+  ui.hintBox.hidden=!hintAvailable||hinted;
+  ui.askHint.hidden=hinted;
+  ui.askHint.setAttribute('aria-expanded',String(hinted));
+  ui.hintText.hidden=!hinted;
+  ui.hintText.textContent=hinted?'💡 Pista: '+puzzle.hint:'';
+
   ui.heading.textContent=done?(wins?'¡Has acertado!':'¡Se acabó el zoom!'):'¿Qué ves?';
   ui.status.textContent=transient||(done?'La respuesta era: '+puzzle.answer+'.':count===0?'Escribe lo que crees que aparece en la imagen.':'No era eso. Tienes '+(maximum-count)+((maximum-count)===1?' intento más.':' intentos más.'));
   ui.guesses.replaceChildren(...state.guesses.map(g=>{const li=document.createElement('li');li.textContent=g;li.className=isMatch(g)?'correct':'';return li;}));
 }
 function tick(){const now=Date.now(),key=iso(now);if(key!==day)refreshDay(now,key);let s=Math.max(0,Math.ceil((next-now)/1000));ui.clock.textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');}
 ui.guess.addEventListener('submit',e=>{e.preventDefault();const before=day;tick();if(before!==day||finished())return;const guess=ui.answer.value.trim();if(!normalize(guess)){transient='Escribe el nombre de un objeto.';render();return;}if(state.guesses.some(g=>normalize(g)===normalize(guess))){transient='Ya probaste esa respuesta. No has gastado un intento.';render();ui.answer.select();return;}state.guesses.push(guess);save();transient='';ui.answer.value='';render();if(finished())ui.share.focus();else ui.answer.focus();});
+ui.askHint.addEventListener('click',()=>{
+  if(finished()||state.guesses.length<2||state.hintShown||!puzzle.hint)return;
+  state.hintShown=true;save();render();ui.hintText.focus({preventScroll:true});
+});
 function shareText(){const row=Array.from({length:5},(_,i)=>i>=state.guesses.length?'⬜':isMatch(state.guesses[i])?'🟩':'🟧').join('');return '¿Qué es eso? #'+(number+1)+' · '+modes[mode].label+' · '+(state.guesses.some(isMatch)?state.guesses.length:'X')+'/5\n'+row+'\n'+location.origin+location.pathname+(mode==='dificil'?'?modo=dificil':'');}
 ui.share.addEventListener('click',async()=>{if(!finished())return;const text=shareText();try{if(navigator.share){await navigator.share({text});return;}}catch(e){if(e.name==='AbortError')return;}try{await navigator.clipboard.writeText(text);transient='Resultado copiado. ¡Pásaselo a alguien!';render();}catch{ui.copy.hidden=false;ui.copy.value=text;ui.copy.focus();ui.copy.select();}});
 function dialog(title,text){ui.dialogTitle.textContent=title;ui.dialogText.textContent=text;ui.dialog.showModal();}
-ui.help.addEventListener('click',()=>dialog('Cómo se juega','Adivina qué hay en la imagen escribiendo el nombre del objeto. Tienes cinco intentos. Con cada fallo, la foto se aleja para que veas más del objeto. Cuando termines puedes compartir tu resultado sin revelar la solución. Cada dificultad tiene su propia imagen y sus propios intentos. Ambos retos cambian a las 00:00, hora peninsular española.'));
+ui.help.addEventListener('click',()=>dialog('Cómo se juega','Adivina qué hay en la imagen escribiendo el nombre del objeto. Tienes cinco intentos. Con cada fallo, la foto se aleja para que veas más del objeto. Después de dos fallos puedes pedir una pista sin gastar un intento. Cuando termines puedes compartir tu resultado sin revelar la solución. Cada dificultad tiene su propia imagen y sus propios intentos. Ambos retos cambian a las 00:00, hora peninsular española.'));
 ui.about.addEventListener('click',()=>dialog('Sobre las imágenes','Las imágenes del juego se han generado para estos retos. Los intentos se guardan en este navegador; no necesitas crear una cuenta para jugar.'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 window.addEventListener('storage',e=>{if(e.key===storageKey()){state=read();transient='';render();}});

@@ -47,3 +47,11 @@ dialog{border:1px solid #b68bdf;border-radius:1rem;background:var(--panel);color
 @media (prefers-reduced-motion:reduce){.photo .puzzle-canvas{transition:none}}
 
 .photo[data-photo-ready] .fx{background:radial-gradient(ellipse,transparent 58%,#09051935);opacity:.45}
+
+.viewer-foot .hint-box{margin:0;flex:none}
+.zoom-meter{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem min(2vw,1rem);min-width:0}
+.viewer-foot:has(.hint-box[hidden]) .zoom-meter{justify-content:space-between;width:100%}
+@media (max-width:380px){.viewer-foot .hint-button{padding-inline:.55rem}.zoom-meter{gap:.3rem}}
+.hint-button{min-height:44px;color:#ffe488;border-color:#967a4a;background:#342539}
+.hint-button:hover{background:#493447}
+.hint-text{border-left:3px solid #ffdb61;background:#31233b;padding:.65rem .75rem;margin:.5rem .45rem .2rem;border-radius:.35rem;font-size:1rem;line-height:1.45;color:#fff4d7}
