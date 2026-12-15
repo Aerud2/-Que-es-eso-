@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://que-es-eso-marcos.goatcounter.com/count; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#110d20"><meta name="description" content="Una foto misteriosa, cinco intentos y un reto nuevo cada día."><title>¿Qué es eso? · Reto diario</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=8"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#110d20"><meta name="description" content="Una foto misteriosa, cinco intentos y un reto nuevo cada día."><title>¿Qué es eso? · Reto diario</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=11"></head>
 <body><main class="shell" id="shell">
 <header class="top">
 <div class="brand"><svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffdd4d"/><circle cx="14" cy="14" r="6" fill="none" stroke="#181022" stroke-width="2.5"/><path d="m18.7 18.7 5 5" stroke="#181022" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="1.7" fill="#181022"/></svg><span>RETO DE <b>ZOOM</b></span></div>
@@ -11,12 +11,13 @@
 <section class="hero"><div><p class="eyebrow"><span id="edition">RETO DIARIO</span><span id="date"></span></p><h1>¿Qué es <em>eso?</em></h1><p class="intro">Adivina el objeto antes de que se te acaben los intentos.</p></div><div class="decal" aria-hidden="true"><span>RETO</span><strong>×5</strong><span>INTENTOS</span></div></section>
 <div class="modebar">
 <div class="modes" role="group" aria-label="Dificultad del reto"><button id="modeNormal" type="button" aria-pressed="true">Normal</button><button id="modeHard" type="button" aria-pressed="false">Difícil</button></div>
+<button class="outline stats-button" id="openStats" type="button" aria-haspopup="dialog">Mis estadísticas</button>
 <p class="mode-note" id="modeNote">Objetos cotidianos, zoom normal.</p>
 </div>
 <section class="game" aria-label="Reto del día">
 <div class="viewer">
 <div class="viewer-head"><span class="lens-icon" aria-hidden="true">◉</span> <b>FOTO MISTERIOSA</b><span id="zoom">ZOOM</span></div>
-<div class="photo" id="photo"><img id="image" alt="Foto del reto con zoom" decoding="async" draggable="false"></div>
+<div class="photo" id="photo"><img id="image" alt="Foto del reto con zoom" decoding="async" draggable="false"><button type="button" class="outline try-hard" id="tryHard" hidden>Probar el difícil</button></div>
 <div class="viewer-foot"><div class="zoom-meter"><b>NIVEL DE ZOOM</b><ol id="zoomLevels" class="meter" aria-label="Nivel de zoom"><li id="meter1" aria-hidden="true"></li><li id="meter2" aria-hidden="true"></li><li id="meter3" aria-hidden="true"></li><li id="meter4" aria-hidden="true"></li><li id="meter5" aria-hidden="true"></li></ol></div><div id="hintBox" class="hint-box" hidden><button type="button" class="outline hint-button" id="askHint" aria-controls="hintText" aria-expanded="false">Pedir pista</button></div></div><p id="hintText" class="hint-text" role="status" tabindex="-1" hidden></p>
 </div>
 <div class="side"><div class="play" id="play">
@@ -29,5 +30,13 @@
 </section>
 <footer><span>Un reto al día por dificultad · 5 intentos</span><button id="about" type="button">Sobre las imágenes</button><span>Visitas medidas con <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>.</span></footer>
 </main><dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog"><button class="outline close">Cerrar</button></form><h2 id="dialogTitle"></h2><p id="dialogText"></p></dialog>
-<script src="puzzles.js?v=7"></script><script src="hard.js?v=7"></script><script src="photo.js?v=6"></script><script src="game.js?v=8"></script><img src="https://que-es-eso-marcos.goatcounter.com/count?p=%2F-Que-es-eso-%2F&amp;t=%C2%BFQu%C3%A9+es+eso%3F+%C2%B7+Reto+diario" width="1" height="1" alt="" hidden referrerpolicy="no-referrer">
+<dialog id="statsDialog" class="stats-dialog" aria-labelledby="statsTitle"><form method="dialog"><button class="outline close">Cerrar</button></form>
+<h2 id="statsTitle">Mis estadísticas</h2><p>Solo cuentan los retos terminados en este navegador. La media se calcula sobre los que has ganado.</p>
+<div class="stats-grid">
+<section class="stats-mode stats-normal" aria-labelledby="stats-normal-title"><h3 id="stats-normal-title">Normal</h3>
+<dl><div><dt>Partidas ganadas</dt><dd id="stats-normal-wins">0</dd></div><div><dt>Media de intentos</dt><dd id="stats-normal-avg">—</dd></div><div><dt>A la primera</dt><dd id="stats-normal-first">0</dd></div></dl></section>
+<section class="stats-mode stats-dificil" aria-labelledby="stats-dificil-title"><h3 id="stats-dificil-title">Difícil</h3>
+<dl><div><dt>Partidas ganadas</dt><dd id="stats-dificil-wins">0</dd></div><div><dt>Media de intentos</dt><dd id="stats-dificil-avg">—</dd></div><div><dt>A la primera</dt><dd id="stats-dificil-first">0</dd></div></dl></section>
+</div></dialog>
+<script src="puzzles.js?v=7"></script><script src="hard.js?v=7"></script><script src="photo.js?v=6"></script><script src="game.js?v=11"></script><img src="https://que-es-eso-marcos.goatcounter.com/count?p=%2F-Que-es-eso-%2F&amp;t=%C2%BFQu%C3%A9+es+eso%3F+%C2%B7+Reto+diario" width="1" height="1" alt="" hidden referrerpolicy="no-referrer">
 </body></html>
